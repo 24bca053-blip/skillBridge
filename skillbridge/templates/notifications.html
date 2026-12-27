@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1 class="fw-bold">Notifications</h1><p class="text-secondary">Your recent SkillBridge updates.</p><div class="content-card">{% for n in items %}<a class="notification-row" href="{{ n.link }}"><span class="notification-dot"></span><span class="flex-grow-1">{{ n.message }}<small class="d-block text-secondary">{{ n.created_at.strftime('%d %b %Y, %I:%M %p') }}</small></span><span>→</span></a>{% else %}<p class="text-secondary mb-0">No notifications yet.</p>{% endfor %}</div>
+{% endblock %}

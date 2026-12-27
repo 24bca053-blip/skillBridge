@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Learn and teach together{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">THE STUDENT-POWERED LEARNING COMMUNITY</span>
+      <h1 class="display-4 fw-bold mt-3">Your skills are someone else's <span class="gradient-text">next big thing.</span></h1>
+      <p class="lead text-secondary mt-3">Exchange knowledge with students. Teach what you know, learn what you love, and grow together — without course fees.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Start exchanging <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-dark btn-lg" href="{{ url_for('login') }}">Explore your account</a>
+      </div>
+      <div class="d-flex gap-4 mt-4 small text-secondary"><span>✓ Student-focused</span><span>✓ Peer learning</span><span>✓ Free to join</span></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-one"><span class="avatar purple">JS</span><div><b>JavaScript</b><small>Can teach</small></div></div>
+        <div class="floating-card card-two"><span class="avatar orange">UI</span><div><b>UI / UX Design</b><small>Wants to learn</small></div></div>
+        <div class="match-card"><div class="match-icon">⇄</div><b>Skill match found!</b><small>Knowledge goes both ways.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mb-5">
+  <div class="text-center mb-4"><span class="eyebrow">HOW IT WORKS</span><h2 class="fw-bold mt-2">A better way to learn together</h2><p class="text-secondary">Three simple steps to start your next learning journey.</p></div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="feature-card h-100"><div class="step-icon">01</div><h5>Share your skills</h5><p class="text-secondary mb-0">Tell the community what you can teach and what you want to learn.</p></div></div>
+    <div class="col-md-4"><div class="feature-card h-100"><div class="step-icon">02</div><h5>Find your match</h5><p class="text-secondary mb-0">Discover students with complementary skills and send an exchange request.</p></div></div>
+    <div class="col-md-4"><div class="feature-card h-100"><div class="step-icon">03</div><h5>Learn and grow</h5><p class="text-secondary mb-0">Chat, schedule sessions, share feedback and build your skills.</p></div></div>
+  </div>
+</section>
+<section class="mb-5"><div class="d-flex justify-content-between align-items-end mb-3"><div><span class="eyebrow">EXPLORE</span><h2 class="fw-bold mt-1">Popular skills</h2></div><a href="{{ url_for('register') }}" class="link-primary">Join the community →</a></div>
+<div class="d-flex flex-wrap gap-2">{% for skill in popular %}<span class="skill-chip">{{ skill.name }} <small>{{ skill.category }}</small></span>{% else %}<span class="text-secondary">Skills will appear here after setup.</span>{% endfor %}</div></section>
+{% endblock %}

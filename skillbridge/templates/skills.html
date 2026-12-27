@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Explore skills{% endblock %}
+{% block content %}
+<span class="eyebrow">SKILL DIRECTORY</span><h1 class="fw-bold mt-1">Explore skills</h1><p class="text-secondary">Browse the knowledge areas available in your community.</p>
+<form class="content-card mb-4" method="get"><div class="row g-2"><div class="col-md-7"><input class="form-control" name="q" value="{{ q }}" placeholder="Search a skill..."></div><div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div><div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div></div></form>
+<div class="row g-3">{% for s in skills %}<div class="col-sm-6 col-lg-4"><div class="feature-card h-100"><span class="badge-soft">{{ s.category }}</span><h5 class="fw-bold mt-3">{{ s.name }}</h5><p class="text-secondary small mb-0">{{ s.description or 'Explore students who can teach or want to learn this skill.' }}</p></div></div>{% else %}<p class="text-secondary">No skills found. Try another search.</p>{% endfor %}</div>
+{% endblock %}

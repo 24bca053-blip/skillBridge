@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Leave feedback{% endblock %}
+{% block content %}
+<div class="narrow"><h1 class="fw-bold">Share your feedback</h1><p class="text-secondary">Help {{ exchange.receiver.name if exchange.sender_id == current_user.id else exchange.sender.name }} improve as a learning partner.</p><div class="content-card"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="mb-3"><label class="form-label">Rating</label><select class="form-select" name="rating" required><option value="">Choose rating</option><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Poor</option></select></div><div class="mb-3"><label class="form-label">Feedback</label><textarea class="form-control" name="feedback" rows="4" maxlength="500" placeholder="What went well?"></textarea></div><button class="btn btn-primary">Submit review</button></form></div></div>
+{% endblock %}

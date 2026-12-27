@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="narrow"><span class="eyebrow">YOUR IDENTITY</span><h1 class="fw-bold mt-1">My profile</h1><p class="text-secondary">Help other students understand who you are and what you are working towards.</p>
+<div class="content-card"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="mb-3"><label class="form-label">Full name</label><input class="form-control" name="name" value="{{ current_user.name }}" required></div>
+<div class="mb-3"><label class="form-label">Email</label><input class="form-control" value="{{ current_user.email }}" disabled><div class="form-text">Email cannot be changed from this page.</div></div>
+<div class="mb-3"><label class="form-label">College</label><input class="form-control" name="college" value="{{ current_user.college }}"></div>
+<div class="mb-3"><label class="form-label">Department</label><input class="form-control" name="department" value="{{ current_user.department }}"></div>
+<div class="mb-3"><label class="form-label">About me</label><textarea class="form-control" name="bio" rows="4" maxlength="1500" placeholder="Share your interests, goals and learning style...">{{ current_user.bio }}</textarea></div>
+<button class="btn btn-primary">Save profile</button></form></div></div>
+{% endblock %}
